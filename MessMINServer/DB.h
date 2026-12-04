@@ -2,6 +2,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <libpq-fe.h>
 struct User
 {
     int userID;
@@ -39,21 +40,32 @@ struct FileInfo
 class DB
 {
 
-public:
-    bool Connect();
+private:
+    PGconn* conn;
 
+public:
+    DB();
+
+    ~DB();
+
+
+    bool Connect();
+    std::string HashPassword(const std::string& password);
     bool CreateUser(
       const  std::string& username,
       const  std::string& displayName,
       const  std::string& password
     );
 
+    User GetUser(int userID);
+    
+    
     int AuthenticateUser(
         const std::string& username,
         const std::string& password
         );
 
-    User GetUser(int userID);
+    
 
     int CreateChat(
         const std::string& type,
@@ -83,7 +95,9 @@ public:
 
     std::vector<Message> GetMessages(int chatID);
 
-    bool FindUser(const std::string& username);
+    int FindUser(const std::string& username);
+
+
 
 };
 
