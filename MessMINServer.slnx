@@ -4,4 +4,5 @@
     <Platform Name="x86" />
   </Configurations>
   <Project Path="MessMINServer/MessMINServer.vcxproj" Id="86f2cfde-a908-4cfb-826d-7c0b48e6dec8" />
+  <Project Path="protocol/protocol.vcxproj" Id="7fc11e43-ee11-4c7b-9941-186641337c56" />
 </Solution>
